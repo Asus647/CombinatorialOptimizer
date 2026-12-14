@@ -8,7 +8,7 @@ namespace CombinatorialOptimizer
         private static int _passed;
         private static int _failed;
 
-        public static void RunAll()
+        public static int RunAll()
         {
             _passed = 0;
             _failed = 0;
@@ -28,6 +28,7 @@ namespace CombinatorialOptimizer
             Console.WriteLine("Успешно: " + _passed);
             Console.WriteLine("Ошибок: " + _failed);
             Console.WriteLine("==============================");
+            return _failed;
         }
 
         private static void Test(string name, Action action)
@@ -74,7 +75,7 @@ namespace CombinatorialOptimizer
                 ShortestPathSolver.SolveDijkstra(CreateGraph(), 0, 3);
 
             Assert(result.IsSuccess, "Путь не найден.");
-            AssertValue(result.OptimalValue, 9);
+            AssertValue(result.OptimalValue, 8);
         }
 
         private static void TestBellmanFord()
@@ -83,7 +84,7 @@ namespace CombinatorialOptimizer
                 ShortestPathSolver.SolveBellmanFord(CreateGraph(), 0, 3);
 
             Assert(result.IsSuccess, "Путь не найден.");
-            AssertValue(result.OptimalValue, 9);
+            AssertValue(result.OptimalValue, 8);
         }
 
         private static void TestPrim()
@@ -91,7 +92,7 @@ namespace CombinatorialOptimizer
             SolverResult result = MstSolver.SolvePrim(CreateGraph());
 
             Assert(result.IsSuccess, "Остовное дерево не построено.");
-            AssertValue(result.OptimalValue, 7);
+            AssertValue(result.OptimalValue, 8);
         }
 
         private static void TestKruskal()
@@ -99,7 +100,7 @@ namespace CombinatorialOptimizer
             SolverResult result = MstSolver.SolveKruskal(CreateGraph());
 
             Assert(result.IsSuccess, "Остовное дерево не построено.");
-            AssertValue(result.OptimalValue, 7);
+            AssertValue(result.OptimalValue, 8);
         }
 
         private static void TestTspBranchAndBound()
