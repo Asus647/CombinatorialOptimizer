@@ -64,6 +64,54 @@ namespace CombinatorialOptimizer
             return new SolverResult(true, totalWeight, string.Join(", ", edgesStr), sw.Elapsed.TotalMilliseconds);
         }
 
-        
+        public static SolverResult SolveKruskal(int[][] matrix)
+        {
+            var sw = Stopwatch.StartNew();
+            int n = matrix.Length;
+            var edges = new List<(int U, int V, int W)>();
+
+            for (int i = 0; i < n; i++)
+            {
+                for (int j = i + 1; j < n; j++)
+                {
+                    if (matrix[i][j] > 0)
+                    {
+                        edges.Add((i, j, matrix[i][j]));
+                    }
+                }
+            }
+
+            edges.Sort((a, b) => a.W.CompareTo(b.W));
+
+            int[] dsuParent = Enumerable.Range(0, n).ToArray();
+            int Find(int x) => dsuParent[x] == x ? x : (dsuParent[x] = Find(dsuParent[x]));
+
+            double totalWeight = 0;
+            var selectedEdges = new List<string>();
+            int edgesCount = 0;
+
+            foreach (var edge in edges)
+            {
+                int rootU = Find(edge.U);
+                int rootV = Find(edge.V);
+                if (rootU != rootV)
+                {
+                    dsuParent[rootU] = rootV;
+                    totalWeight += edge.W;
+                    selectedEdges.Add(string.Format("({0}-{1}:{2})", edge.U, edge.V, edge.W));
+                    edgesCount++;
+                    if (edgesCount == n - 1) break;
+                }
+            }
+
+            sw.Stop();
+            if (edgesCount != n - 1)
+            {
+                return new SolverResult(false, -1, "Граф несвязный", sw.Elapsed.TotalMilliseconds);
+            }
+
+            selectedEdges.Sort();
+            return new SolverResult(true, totalWeight, string.Join(", ", selectedEdges), sw.Elapsed.TotalMilliseconds);
+        }
     }
 }
